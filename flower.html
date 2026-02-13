@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Growing Flower Animation (Mobile Friendly)</title>
+    <style>
+        :root {
+            /* Define reusable variables for responsiveness */
+            --svg-size: 80vmin; /* Responsive size based on viewport minimum dimension */
+            --max-svg-size: 600px; /* Cap size on large screens */
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+           background: linear-gradient(135deg, #8e094b, #5c2a43, #e272b9);
+background-attachment: fixed;
+
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #f0f0f0;
+            overflow-x: hidden; /* Important: Prevent horizontal scroll from particles */
+            padding: 20px; /* Add padding for small screens */
+            box-sizing: border-box;
+        }
+
+        svg {
+            /* Make SVG size responsive and capped */
+            width: var(--svg-size);
+            height: var(--svg-size);
+            max-width: var(--max-svg-size);
+            max-height: var(--max-svg-size);
+            
+            /* Center the SVG on the screen */
+            display: block;
+            margin: 0 auto;
+
+            filter: drop-shadow(0 0 5px rgba(255, 105, 180, 0.5));
+        }
+
+        /* --- Base Styles for all Drawable Paths (unchanged) --- */
+        .flower-path {
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            fill: none;
+            stroke-dasharray: var(--path-length);
+            stroke-dashoffset: var(--path-length);
+            animation-fill-mode: forwards;
+        }
+
+        /* --- Individual Element Styling and Animation (unchanged) --- */
+        .stem {
+            stroke: #a020f0;
+            stroke-width: 4;
+            animation: drawPath var(--draw-time) ease-in-out var(--delay) forwards;
+        }
+
+        .main-leaf {
+            stroke: #ff1493;
+            stroke-width: 3;
+            animation: drawPath var(--draw-time) ease-in-out var(--delay) forwards;
+        }
+        
+        .foreground-grass {
+            stroke: #ff1493;
+            stroke-width: 2;
+            animation: drawPath var(--draw-time) ease-out var(--delay) forwards;
+        }
+
+        .petal-outline {
+            stroke: #ffb6c1;
+            stroke-width: 2;
+            animation: drawPath var(--draw-time) ease-out var(--delay) forwards;
+        }
+
+        .petal-fill {
+            fill: none;
+            animation: fillShape var(--fill-time) ease-out var(--delay) forwards;
+        }
+
+        /* --- Keyframe Animations (unchanged) --- */
+        @keyframes drawPath {
+            to { stroke-dashoffset: 0; }
+        }
+
+        @keyframes fillShape {
+            from { fill: none; }
+            to { fill: var(--final-fill-color); }
+        }
+
+        /* --- Particles (unchanged, but rely on container for positioning) --- */
+        .particle-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            background-color: rgba(255, 105, 180, 0.8);
+            border-radius: 50%;
+            animation: floatAndFade var(--particle-duration) ease-out infinite;
+            opacity: 0;
+            transform: translate(-50%, -50%);
+        }
+
+        @keyframes floatAndFade {
+            0% { opacity: 0; transform: translate(-50%, -50%) translateY(0px) scale(0.5); }
+            10% { opacity: 0.8; }
+            80% { opacity: 0.4; }
+            100% { opacity: 0; transform: translate(-50%, -50%) translateY(-200px) scale(1.2); }
+        }
+
+        /* --- Text and Buttons --- */
+        #message {
+            margin-top: 40px;
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #ff69b4;
+            opacity: 0;
+            transition: opacity 1s ease-in;
+            text-shadow: 0 0 10px #ff69b480;
+            text-align: center; /* Center text on small screens */
+        }
+
+        #message.show { opacity: 1; }
+
+        .button-container {
+            display: flex; 
+            gap: 10px; 
+            margin-top: 25px;
+            justify-content: center; /* Center buttons on small screens */
+        }
+        
+        #yesBtn {
+            padding: 12px 28px;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            background: #ff1493;
+            color: white;
+            font-weight: bold;
+            box-shadow: 0 0 12px #ff1493aa;
+            transition: 0.3s ease;
+        }
+
+        #yesBtn:hover {
+            background: #ff69b4;
+            box-shadow: 0 0 20px #ff69b4cc;
+        }
+
+        #yesBtn:active {
+            transform: scale(0.97);
+        }
+
+        /* Adjust the placeholder image size for mobile */
+        .gif-image {
+            width: 50vw; /* Use 50% of the viewport width */
+            max-width: 300px;
+            height: auto;
+            margin: 20px auto; /* Center the image */
+            display: block;
+        }
+
+        /* --- MOBILE SPECIFIC ADJUSTMENTS --- */
+        @media (max-width: 600px) {
+            :root {
+                --svg-size: 90vmin; /* Maximize SVG size on smaller screens */
+            }
+
+            #message {
+                font-size: 1.4em; /* Smaller text on small screens */
+                margin-top: 20px;
+            }
+
+            #yesBtn {
+                padding: 10px 20px;
+                font-size: 1em;
+            }
+        }
+
+        .floating-container {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.floating-img {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    opacity: 0.8;
+    animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+    from {
+        transform: translateY(100vh) scale(0.8);
+        opacity: 0;
+    }
+    10% { opacity: 1; }
+    to {
+        transform: translateY(-10vh) scale(1.2);
+        opacity: 0;
+    }
+}
+
+
+.floating-container {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.floating-img {
+    position: absolute;
+    width: 80px;
+    height: auto;
+    opacity: 0.85;
+    animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+    from {
+        transform: translateY(110vh) scale(0.8);
+        opacity: 0;
+    }
+    10% { opacity: 1; }
+    to {
+        transform: translateY(-15vh) scale(1.1);
+        opacity: 0;
+    }
+}
+
+
+    </style>
+</head>
+<body>
+
+    <svg viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+            <filter id="petal-blur" x="-50%" y="-50%" width="200%" height="200%">
+                <feGaussianBlur in="SourceGraphic" stdDeviation="5" />
+            </filter>
+        </defs>
+
+        <g id="flower-elements">
+            <path class="flower-path stem" id="stem1" d="M250 350 V150" />
+            <path class="flower-path stem" id="stem2" d="M150 350 Q180 250 180 100" />
+            <path class="flower-path stem" id="stem3" d="M350 350 Q320 250 320 100" />
+
+            <path class="flower-path main-leaf" id="leaf1" d="M250 250 Q280 230 270 200 Q260 210 250 250" />
+            <path class="flower-path main-leaf" id="leaf2" d="M180 180 Q150 160 160 130 Q170 140 180 180" />
+            <path class="flower-path main-leaf" id="leaf3" d="M320 180 Q350 160 340 130 Q330 140 320 180" />
+            
+            <path class="flower-path foreground-grass" id="grass1" d="M100 370 Q120 340 150 370" />
+            <path class="flower-path foreground-grass" id="grass2" d="M300 370 Q320 340 350 370" />
+            <path class="flower-path foreground-grass" id="grass3" d="M50 380 Q70 350 100 380" />
+            <path class="flower-path foreground-grass" id="grass4" d="M400 380 Q420 350 450 380" />
+
+            <path class="flower-path petal-outline" id="petal1_o" d="M180 100 Q160 80 170 60 Q190 70 180 100" />
+            <path class="flower-path petal-outline" id="petal2_o" d="M180 100 Q200 80 190 60 Q170 70 180 100" />
+            <path class="flower-path petal-outline" id="petal3_o" d="M180 100 Q180 50 160 60 Q170 70 180 100" />
+            <path class="flower-path petal-fill" id="petal1_f" d="M180 100 Q160 80 170 60 Q190 70 180 100" />
+            <path class="flower-path petal-fill" id="petal2_f" d="M180 100 Q200 80 190 60 Q170 70 180 100" />
+            <path class="flower-path petal-fill" id="petal3_f" d="M180 100 Q180 50 160 60 Q170 70 180 100" />
+
+            <path class="flower-path petal-outline" id="petal4_o" d="M250 150 Q230 130 240 110 Q260 120 250 150" />
+            <path class="flower-path petal-outline" id="petal5_o" d="M250 150 Q270 130 260 110 Q240 120 250 150" />
+            <path class="flower-path petal-outline" id="petal6_o" d="M250 150 Q250 100 230 110 Q240 120 250 150" />
+            <path class="flower-path petal-fill" id="petal4_f" d="M250 150 Q230 130 240 110 Q260 120 250 150" />
+            <path class="flower-path petal-fill" id="petal5_f" d="M250 150 Q270 130 260 110 Q240 120 250 150" />
+            <path class="flower-path petal-fill" id="petal6_f" d="M250 150 Q250 100 230 110 Q240 120 250 150" />
+
+            <path class="flower-path petal-outline" id="petal7_o" d="M320 100 Q300 80 310 60 Q330 70 320 100" />
+            <path class="flower-path petal-outline" id="petal8_o" d="M320 100 Q340 80 330 60 Q310 70 320 100" />
+            <path class="flower-path petal-outline" id="petal9_o" d="M320 100 Q320 50 300 60 Q310 70 320 100" />
+            <path class="flower-path petal-fill" id="petal7_f" d="M320 100 Q300 80 310 60 Q330 70 320 100" />
+            <path class="flower-path petal-fill" id="petal8_f" d="M320 100 Q340 80 330 60 Q310 70 320 100" />
+            <path class="flower-path petal-fill" id="petal9_f" d="M320 100 Q320 50 300 60 Q310 70 320 100" />
+
+        </g>
+    </svg>
+
+    <div class="floating-container" id="floatingContainer"></div>
+
+
+    <div class="particle-container" id="particleContainer"></div>
+
+    <img src="flowers for you.gif" alt="Flowers for you" class="gif-image">
+
+    <div id="message">
+        Flowers For You 😉
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const flowerElements = document.querySelectorAll('.flower-path');
+            const message = document.getElementById('message');
+            const particleContainer = document.getElementById('particleContainer');
+            const svgElement = document.querySelector('svg');
+
+            // --- Define Animation Sequence (Unchanged) ---
+            const animationSequence = [
+                { selector: '.stem', drawTime: 2000, delay: 0, finalFillColor: '#a020f0' },
+                { selector: '.main-leaf', drawTime: 1500, delay: 1500, finalFillColor: '#ff1493' },
+                { selector: '.foreground-grass', drawTime: 1000, delay: 2500, finalFillColor: '#ff1493' },
+                { selector: '.petal-outline', drawTime: 1000, delay: 3500 },
+                { selector: '.petal-fill', fillTime: 1500, delay: 4500, finalFillColor: '#ffb6c1' }
+            ];
+
+            // --- Apply Animations ---
+            let totalAnimationDuration = 0;
+
+            animationSequence.forEach(group => {
+                const elements = document.querySelectorAll(group.selector);
+                const drawTime = group.drawTime || 0;
+                const fillTime = group.fillTime || 0;
+
+                elements.forEach(el => {
+                    // Must be called after the element is in the DOM and visible
+                    const pathLength = el.getTotalLength();
+                    el.style.setProperty('--path-length', pathLength);
+                    el.style.setProperty('--draw-time', `${drawTime}ms`);
+                    el.style.setProperty('--delay', `${group.delay}ms`);
+                    if (group.finalFillColor) {
+                        el.style.setProperty('--final-fill-color', group.finalFillColor);
+                    }
+                    if (fillTime > 0) {
+                        el.style.setProperty('--fill-time', `${fillTime}ms`);
+                    }
+                });
+                
+                const currentGroupEnd = group.delay + (drawTime || fillTime);
+                if (currentGroupEnd > totalAnimationDuration) {
+                    totalAnimationDuration = currentGroupEnd;
+                }
+            });
+
+            // --- Animate Message and Start Particles ---
+            setTimeout(() => {
+                message.classList.add('show');
+                createParticles();
+            }, totalAnimationDuration + 500);
+
+            // --- Particle Generation (JavaScript) ---
+            const numParticles = 30;
+
+            function createParticles() {
+                // Get SVG position and size dynamically for accurate particle placement
+                const svgRect = svgElement.getBoundingClientRect();
+                const svgCenterX = svgRect.left + svgRect.width / 2;
+                const svgCenterY = svgRect.top + svgRect.height / 2;
+                
+                // Clear existing particles if run multiple times
+                particleContainer.innerHTML = ''; 
+
+                for (let i = 0; i < numParticles; i++) {
+                    const particle = document.createElement('div');
+                    particle.classList.add('particle');
+                    
+                    const size = Math.random() * 8 + 2;
+                    particle.style.width = `${size}px`;
+                    particle.style.height = `${size}px`;
+
+                    // Position relative to the center of the scaled SVG
+                    const xOffset = (Math.random() - 0.5) * svgRect.width * 0.8;
+                    const yOffset = (Math.random() - 0.5) * svgRect.height * 0.8;
+                    
+                    // The particle is positioned absolutely on the whole viewport
+                    particle.style.left = `${svgCenterX + xOffset}px`;
+                    particle.style.top = `${svgCenterY + yOffset}px`;
+
+                    const duration = Math.random() * 5 + 3;
+                    const delay = Math.random() * -duration;
+                    particle.style.setProperty('--particle-duration', `${duration}s`);
+                    particle.style.animationDelay = `${delay}s`;
+
+                    particleContainer.appendChild(particle);
+                }
+            }
+            
+            // Re-run particle creation on resize to adjust position (optional, but better for mobile)
+            window.addEventListener('resize', () => {
+                // Only recreate if the flower is already fully drawn
+                if (message.classList.contains('show')) {
+                    createParticles();
+                }
+            });
+        });
+    </script>
+
+    <script>
+    function createFloatingImages() {
+    const container = document.getElementById("floatingContainer");
+    const images = ["pic1.jpeg", "pic2.jpeg", "pic3.jpeg", "pic4.jpeg"];
+    const total = 20;
+
+    for (let i = 0; i < total; i++) {
+        const img = document.createElement("img");
+
+        // Random image from your list
+        const randomImage = images[Math.floor(Math.random() * images.length)];
+        img.src = randomImage;
+
+        img.classList.add("floating-img");
+
+        img.style.left = Math.random() * 100 + "vw";
+        img.style.animationDuration = (6 + Math.random() * 6) + "s";
+        img.style.animationDelay = Math.random() * 5 + "s";
+
+        container.appendChild(img);
+    }
+}
+
+</script>
+</body>
+</html>

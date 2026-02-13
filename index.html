@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Kristine Yvonie Mendoza ❤️</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <!-- AOS Animation -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #ffd1dc, #fff);
+      color: #444;
+      scroll-behavior: smooth;
+    }
+
+    section {
+      padding: 80px 20px;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    h1, h2 {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 4rem;
+      color: #c2185b;
+    }
+
+    h2 {
+      font-size: 2.2rem;
+      color: #ad1457;
+    }
+
+    p {
+      line-height: 1.8;
+      font-size: 1.05rem;
+      text-align: center;
+    }
+
+    /* Hero */
+    .hero {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .hero p {
+      max-width: 600px;
+      margin-top: 20px;
+      font-size: 1.2rem;
+    }
+
+    .scroll-btn {
+      margin-top: 40px;
+      padding: 12px 30px;
+      border: none;
+      background: #c2185b;
+      color: #fff;
+      border-radius: 30px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .scroll-btn:hover {
+      background: #ad1457;
+    }
+
+    /* Timeline */
+    .timeline {
+      display: grid;
+      gap: 30px;
+    }
+
+    .timeline-item {
+      background: #fff;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    /* Gallery */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .gallery div {
+      background: #fff;
+      height: 250px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #aaa;
+      font-style: italic;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+
+    /* Letter */
+    .letter {
+      background: #fff;
+      padding: 50px;
+      border-radius: 25px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+      font-size: 1.1rem;
+    }
+
+    /* Love List */
+    .love-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+
+    .love-item {
+      background: #fff;
+      padding: 25px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      font-size: 0.9rem;
+      color: #777;
+    }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 3rem; }
+    }
+
+    @keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  25% { transform: translateY(-15px); }
+  50% { transform: translateY(0); }
+  75% { transform: translateY(-8px); }
+}
+
+.bounce {
+  animation: bounce 0.6s ease;
+}
+
+.hero {
+  position: relative; /* Needed for absolute positioning */
+}
+
+#noBtn {
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+  </style>
+</head>
+<body>
+
+  <!-- Hero -->
+  <section class="hero">
+    <h1 data-aos="fade-down">Hi!  Kristine Yvonie Mendoza</h1>
+    <p data-aos="fade-up">
+      Happy Valentine’s Day ❤️<br><br>
+      
+      Will you be my Valentine, Kristine?
+    </p>
+
+    <div style="margin-top:40px;">
+      <button id="yesBtn" class="scroll-btn">Yes ❤️</button>
+      <button id="noBtn" class="scroll-btn" style="background:#888;">No 😢</button>
+    </div>
+
+  </section>
+
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+  <script>
+  AOS.init({ duration: 1000, once: true });
+
+  const yesBtn = document.getElementById("yesBtn");
+  const noBtn = document.getElementById("noBtn");
+  const hero = document.querySelector(".hero");
+
+  let scale = 1;
+
+  yesBtn.addEventListener("click", function() {
+    window.location.href = "flower.html";
+  });
+
+  noBtn.addEventListener("click", function() {
+    scale += 0.3;
+    yesBtn.style.transform = `scale(${scale})`;
+
+    checkCollision();
+  });
+
+  function checkCollision() {
+    const yesRect = yesBtn.getBoundingClientRect();
+    const noRect = noBtn.getBoundingClientRect();
+
+    const isTouching =
+      yesRect.right >= noRect.left &&
+      yesRect.left <= noRect.right &&
+      yesRect.bottom >= noRect.top &&
+      yesRect.top <= noRect.bottom;
+
+    if (isTouching) {
+      moveNoButton();
+    }
+  }
+
+  function moveNoButton() {
+    const heroRect = hero.getBoundingClientRect();
+
+    const maxX = heroRect.width - noBtn.offsetWidth;
+    const maxY = heroRect.height - noBtn.offsetHeight;
+
+    const randomX = Math.random() * maxX;
+    const randomY = Math.random() * maxY;
+
+    noBtn.style.position = "absolute";
+    noBtn.style.left = randomX + "px";
+    noBtn.style.top = randomY + "px";
+  }
+</script>
+
+</body>
+</html>
